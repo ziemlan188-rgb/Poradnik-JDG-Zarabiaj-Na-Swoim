@@ -1350,7 +1350,34 @@
         bar.classList.add('translate-y-full');
       }
     }
+    
+function renderFaqList() {
+  const faqContainer = document.getElementById('faq-list') || document.querySelector('[data-faq-list]');
+  if (!faqContainer || faqContainer.children.length > 0) return;
 
+  const items = [
+    {
+      q: 'W jakim formacie otrzymam poradnik?',
+      a: 'Poradnik otrzymasz w formacie PDF dopasowanym do czytania na komputerze, tablecie i telefonie.'
+    },
+    {
+      q: 'Jak szybko dostanę dostęp po zakupie?',
+      a: 'Po opłaceniu zamówienia link do pobrania pliku trafia automatycznie na podany adres e-mail.'
+    },
+    {
+      q: 'Czy mogę otrzymać fakturę na firmę?',
+      a: 'Tak — podczas składania zamówienia możesz podać dane firmowe oraz numer NIP.'
+    }
+  ];
+
+  faqContainer.innerHTML = items.map((item) => `
+    <div class="rounded-xl border border-slate-200 bg-white p-4">
+      <div class="font-semibold text-slate-900">${item.q}</div>
+      <p class="mt-1 text-sm text-slate-600">${item.a}</p>
+    </div>
+  `).join('');
+}
+    
     // Inicjalizacja strony
     document.addEventListener('DOMContentLoaded', () => {
       selectStage(1);
