@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zarabiaj na swoim. Kompletny poradnik JDG od zera do milionera (Edycja 2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#16354F',
+              900: '#0F2537',
+              950: '#091724',
+            },
+            emeraldBrand: {
+              500: '#10B981',
+              600: '#0D9488',
+              700: '#0F766E',
+            },
+            goldBrand: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            sand: {
+              50: '#FCFBF9',
+              100: '#F8F6F0',
+              200: '#EFECE3',
+            },
+            ice: {
+              100: '#F4F7F9',
+              200: '#E6ECF1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Makieta 3D okładki e-booka */
+    .book-stage {
+      perspective: 1600px;
+    }
+    .book-3d {
+      transform: rotateY(-14deg) rotateX(4deg);
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+      box-shadow:
+        28px 32px 54px -14px rgba(15, 37, 55, 0.32),
+        -5px 0 0 #091724,
+        -10px 2px 0 #1c3d59,
+        -11px 3px 14px rgba(15, 37, 55, 0.25);
+    }
+    .book-3d:hover {
+      transform: rotateY(-5deg) rotateX(1deg) translateY(-6px);
+      box-shadow:
+        20px 36px 64px -12px rgba(15, 37, 55, 0.38),
+        -4px 0 0 #091724,
+        -8px 2px 0 #1c3d59;
+    }
+    .book-spine-highlight {
+      background: linear-gradient(90deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 40%, rgba(0,0,0,0.28) 100%);
+    }
+
+    /* Niestandardowy wygląd suwaków w kalkulatorze */
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0F2537;
+      border: 3px solid #D97706;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 37, 55, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"].custom-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0F2537;
+      border: 3px solid #D97706;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 37, 55, 0.25);
+    }
+
+    /* Płynna animacja pojawiania się kart */
+    @keyframes softFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-softFade {
+      animation: softFade 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-emeraldBrand-600 selection:text-white pb-16 sm:pb-0">
+
+  <!-- GÓRNA NAWIGACJA -->
+  <header class="sticky top-0 z-40 bg-sand-100/95 backdrop-blur-md border-b border-sand-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-navy-900 flex items-center justify-center text-goldBrand-400 font-display font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-navy-800 transition">
+          JDG
+        </div>
+        <div class="leading-none">
+          <span class="font-display font-extrabold text-navy-900 text-base sm:text-lg tracking-tight">ZarabiajNaSwoim<span class="text-emeraldBrand-600">.pl</span></span>
+          <span class="block text-[10px] font-semibold text-slate-500 tracking-wide uppercase mt-0.5">Edycja 2026</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#plan-60-dni" class="hover:text-navy-900 transition">Plan 60 dni</a>
+        <a href="#spis-tresci" class="hover:text-navy-900 transition">Spis treści</a>
+        <a href="#zajrzyj-do-srodka" class="hover:text-navy-900 transition">Podgląd stron</a>
+        <a href="#kalkulator" class="hover:text-navy-900 transition">Kalkulator 2026</a>
+        <a href="#faq" class="hover:text-navy-900 transition">FAQ</a>
+      </nav>
+
+      <a href="#oferta" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-xs sm:text-sm shadow-sm transition transform active:scale-95">
+        Odbierz poradnik
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. SEKCJA HERO: CIEPŁY ODCIEN KOŚCI SŁONIOWEJ (#F8F6F0) -->
+  <section id="hero-section" class="bg-sand-100 border-b border-sand-200/80 pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Lewa kolumna: Czytelna obietnica wartości -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sand-200 shadow-xs text-navy-900 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emeraldBrand-600"></span>
+            Aktualny stan prawny 2026 • 12 rozdziałów + 5 wzorów dokumentów
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] tracking-tight text-navy-900">
+            Zarabiaj na swoim. <span class="text-emeraldBrand-700 block sm:inline">Kompletny poradnik JDG</span> od zera do milionera
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Konkretny plan operacyjny dla osób zakładających firmę <strong>obok etatu</strong> lub <strong>na własny rachunek</strong>. Od kliknięcia wniosku w CEIDG, przez podatki, ZUS, KSeF i leasing, aż po stałych klientów i pierwszego pracownika.
+          </p>
+
+          <!-- 3 krótkie punkty z wyraźną hierarchią -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-left">
+            <div class="bg-white/90 border border-sand-200 rounded-2xl p-3.5 shadow-2xs">
+              <div class="text-emeraldBrand-600 font-display font-extrabold text-sm">01. Zero urzędowego żargonu</div>
+              <p class="text-xs text-slate-600 mt-1">Proste schematy decyzyjne zamiast cytowania ustaw.</p>
+            </div>
+            <div class="bg-white/90 border border-sand-200 rounded-2xl p-3.5 shadow-2xs">
+              <div class="text-goldBrand-600 font-display font-extrabold text-sm">02. 12 branż „na rękę”</div>
+              <p class="text-xs text-slate-600 mt-1">Gotowe wyliczenia podatków i ZUS na 2026 rok.</p>
+            </div>
+            <div class="bg-white/90 border border-sand-200 rounded-2xl p-3.5 shadow-2xs">
+              <div class="text-navy-900 font-display font-extrabold text-sm">03. Gotowe dokumenty B2B</div>
+              <p class="text-xs text-slate-600 mt-1">Umowa zlecenia, protokół odbioru i wezwanie do zapłaty.</p>
+            </div>
+          </div>
+
+          <!-- Przyciski akcji -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#oferta" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-goldBrand-600 hover:bg-goldBrand-500 text-white font-display font-extrabold text-base shadow-lg shadow-goldBrand-600/20 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <span>Odbierz swój egzemplarz – 79 zł</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#zajrzyj-do-srodka" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-navy-900 font-display font-bold text-base transition text-center shadow-2xs">
+              Zajrzyj do środka
+            </a>
+          </div>
+
+          <p class="text-xs text-slate-500 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1">
+            <span>✓ Natychmiastowa dostawa PDF na e-mail</span>
+            <span>✓ Faktura na życzenie (opcjonalny NIP w koszyku)</span>
+            <span>✓ Dostęp dożywotni</span>
+          </p>
+        </div>
+
+        <!-- Prawa kolumna: Makieta 3D okładki z 6 ikonami -->
+        <div class="lg:col-span-5 flex justify-center book-stage">
+          <div class="book-3d relative w-[295px] sm:w-[325px] rounded-r-2xl rounded-l-md bg-white overflow-hidden border border-slate-300/80 select-none">
+            <!-- Grzbiet książki -->
+            <div class="book-spine-highlight absolute inset-y-0 left-0 w-4 z-20 pointer-events-none"></div>
+
+            <!-- Górna część okładki: Głęboki granat (#0F2537) -->
+            <div class="bg-navy-900 px-6 pt-7 pb-6 text-white relative">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-0.5 rounded bg-emeraldBrand-600/30 border border-emeraldBrand-500/40 text-emeraldBrand-400 text-[10px] font-bold uppercase tracking-wider">
+                  Edycja 2026
+                </span>
+                <span class="text-[10px] font-semibold text-slate-300 uppercase tracking-wider">PDF + Wzory B2B</span>
+              </div>
+              <h2 class="font-display font-extrabold text-[26px] sm:text-[28px] leading-[1.1] tracking-tight uppercase">
+                ZARABIAJ<br/>NA SWOIM.
+              </h2>
+              <p class="mt-2.5 font-display font-bold text-xs sm:text-[13px] uppercase tracking-wide text-slate-100 leading-snug">
+                KOMPLETNY PORADNIK JDG<br/>
+                <span class="text-goldBrand-400">OD ZERA DO MILIONERA</span>
+              </p>
+            </div>
+
+            <!-- Środkowa ilustracja wektorowa SVG (wzrost, check-lista, wykres) -->
+            <div class="bg-gradient-to-br from-sand-100 via-white to-teal-50/70 px-5 py-4 border-y border-slate-200">
+              <svg viewBox="0 0 280 115" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustracja wzrostu firmy JDG">
+                <!-- Tło siatki -->
+                <line x1="15" y1="95" x2="265" y2="95" stroke="#CBD5E1" stroke-width="1.5"/>
+                <line x1="15" y1="65" x2="265" y2="65" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="15" y1="35" x2="265" y2="35" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+                <!-- Słupki wzrostu -->
+                <rect x="28" y="72" width="22" height="23" rx="4" fill="#0F2537" fill-opacity="0.25"/>
+                <rect x="60" y="58" width="22" height="37" rx="4" fill="#0F2537" fill-opacity="0.5"/>
+                <rect x="92" y="44" width="22" height="51" rx="4" fill="#0D9488" fill-opacity="0.75"/>
+                <rect x="124" y="28" width="22" height="67" rx="4" fill="#0D9488"/>
+                <rect x="156" y="14" width="22" height="81" rx="4" fill="#D97706"/>
+                <!-- Strzałka trendu -->
+                <path d="M35 66 L72 50 L103 36 L135 22 L172 10" stroke="#0F2537" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="175,8 165,8 171,17" fill="#0F2537"/>
+                <!-- Karta check-listy po prawej -->
+                <rect x="192" y="16" width="74" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                <circle cx="206" cy="32" r="5" fill="#0D9488"/>
+                <path d="M204 32 L205.5 33.5 L208.5 30.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="216" y="29" width="40" height="5" rx="2.5" fill="#0F2537"/>
+                <circle cx="206" cy="51" r="5" fill="#0D9488"/>
+                <path d="M204 51 L205.5 52.5 L208.5 49.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="216" y="48" width="34" height="5" rx="2.5" fill="#64748B"/>
+                <circle cx="206" cy="70" r="5" fill="#D97706"/>
+                <rect x="216" y="67" width="38" height="5" rx="2.5" fill="#D97706"/>
+              </svg>
+            </div>
+
+            <!-- Pasek 6 ikon tematycznych -->
+            <div class="bg-navy-900 px-4 py-3.5 text-white">
+              <div class="grid grid-cols-3 gap-2 text-center text-[10px] font-semibold">
+                <div class="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-white/5 border border-white/10">
+                  <svg class="w-4 h-4 text-goldBrand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  <span>Podatki</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-white/5 border border-white/10">
+                  <svg class="w-4 h-4 text-emeraldBrand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                  <span>ZUS</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-white/5 border border-white/10">
+                  <svg class="w-4 h-4 text-goldBrand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <span>Faktury</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-white/5 border border-white/10">
+                  <svg class="w-4 h-4 text-emeraldBrand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span>Klienci</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-white/5 border border-white/10">
+                  <svg class="w-4 h-4 text-goldBrand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                  <span>Leasing</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 p-1.5 rounded-lg bg-white/5 border border-white/10">
+                  <svg class="w-4 h-4 text-emeraldBrand-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                  <span>Skalowanie</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stopka okładki -->
+            <div class="bg-white px-5 py-3 text-center">
+              <span class="font-display font-extrabold text-[11px] tracking-wider text-navy-900 uppercase">
+                ODBIERZ SWÓJ EGZEMPLARZ TERAZ →
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SEKCJA: TWOJE PIERWSZE 60 DNI (CZYSTA BIEL #FFFFFF, WIZUALNA OŚ CZASU) -->
+  <section id="plan-60-dni" class="bg-white py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-emeraldBrand-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Konkretna mapa drogowa</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 mt-2">
+          Twoje pierwsze 60 dni z poradnikiem
+        </h2>
+        <p class="text-slate-600 mt-3 text-base sm:text-lg">
+          Zamiast błądzić po forach i sprzecznych artykułach, przechodzisz przez cztery uporządkowane kamienie milowe.
+        </p>
+      </div>
+
+      <!-- Pozioma oś czasu (desktop) / Pionowa (mobile) -->
+      <div class="relative">
+        <!-- Linia łącząca kamienie milowe na desktopie -->
+        <div class="hidden lg:block absolute top-8 left-12 right-12 h-0.5 bg-gradient-to-r from-navy-900 via-emeraldBrand-600 to-goldBrand-600"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+          <!-- Kamień milowy 1 -->
+          <div class="bg-sand-50 rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+            <div class="w-16 h-16 rounded-2xl bg-navy-900 text-goldBrand-400 font-display font-extrabold text-sm flex flex-col items-center justify-center shadow-sm mb-5">
+              <span class="text-[10px] uppercase tracking-wider text-slate-300">Dzień</span>
+              <span class="text-xl leading-none mt-0.5">01</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900">Decyzja i kalkulacja</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Sprawdzasz, czy wystartować od działalności nierejestrowanej (limit 10 813,50 zł/kwartał), JDG obok etatu czy samego JDG. Wybierasz najtańszy podatek i wariant VAT.
+            </p>
+          </div>
+
+          <!-- Kamień milowy 2 -->
+          <div class="bg-sand-50 rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+            <div class="w-16 h-16 rounded-2xl bg-emeraldBrand-600 text-white font-display font-extrabold text-sm flex flex-col items-center justify-center shadow-sm mb-5">
+              <span class="text-[10px] uppercase tracking-wider text-teal-100">Dzień</span>
+              <span class="text-xl leading-none mt-0.5">03</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900">Rejestracja CEIDG i ZUS</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              W 15 minut składasz wniosek online na Biznes.gov.pl z właściwymi kodami PKD i formularzem (<strong>ZUS ZZA</strong> vs <strong>ZUA</strong>). Otwierasz 3 subkonta bankowe.
+            </p>
+          </div>
+
+          <!-- Kamień milowy 3 -->
+          <div class="bg-sand-50 rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+            <div class="w-16 h-16 rounded-2xl bg-navy-900 text-emeraldBrand-400 font-display font-extrabold text-sm flex flex-col items-center justify-center shadow-sm mb-5">
+              <span class="text-[10px] uppercase tracking-wider text-slate-300">Dzień</span>
+              <span class="text-xl leading-none mt-0.5">14</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900">Pierwsza faktura i umowa</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Zdobywasz pierwsze zlecenia bez wydawania kasy na reklamy, zabezpieczasz zaliczkę gotowym wzorem potwierdzenia zlecenia B2B i wystawiasz pierwszą fakturę.
+            </p>
+          </div>
+
+          <!-- Kamień milowy 4 -->
+          <div class="bg-sand-50 rounded-3xl p-6 border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+            <div class="w-16 h-16 rounded-2xl bg-goldBrand-600 text-white font-display font-extrabold text-sm flex flex-col items-center justify-center shadow-sm mb-5">
+              <span class="text-[10px] uppercase tracking-wider text-amber-100">Dzień</span>
+              <span class="text-xl leading-none mt-0.5">60</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900">Powtarzalny system klientów</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Masz zamknięty pierwszy pełny miesiąc rozliczeniowy (rytuał 15 minut do 10. dnia miesiąca), pierwsze opinie w Google i ułożony lejek kolejnych zleceń.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SEKCJA: SPIS TREŚCI W 4 ETAPACH (DELIKATNE TŁO #F4F7F9) -->
+  <section id="spis-tresci" class="bg-ice-100 border-y border-ice-200 py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-emeraldBrand-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Kompletna zawartość merytoryczna</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 mt-2">
+          12 rozdziałów uporządkowanych w 4 etapy
+        </h2>
+        <p class="text-slate-600 mt-3 text-base">
+          Wybierz interesujący Cię etap rozwoju firmy, aby sprawdzić szczegółową zawartość poszczególnych rozdziałów.
+        </p>
+      </div>
+
+      <!-- 4 Pigułki tematyczne (zakładki) -->
+      <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10" role="tablist">
+        <button type="button" onclick="selectStage(1)" id="stage-btn-1" class="stage-tab px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-display font-bold transition bg-navy-900 text-white shadow-sm">
+          1. Start i formalności
+        </button>
+        <button type="button" onclick="selectStage(2)" id="stage-btn-2" class="stage-tab px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-display font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-navy-900/30">
+          2. Codzienność, auto i finansowanie
+        </button>
+        <button type="button" onclick="selectStage(3)" id="stage-btn-3" class="stage-tab px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-display font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-navy-900/30">
+          3. Klienci i skalowanie
+        </button>
+        <button type="button" onclick="selectStage(4)" id="stage-btn-4" class="stage-tab px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-display font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-navy-900/30">
+          4. Zespół i bezpieczeństwo
+        </button>
+      </div>
+
+      <!-- Kontener zawartości wybranego etapu -->
+      <div id="stage-content" class="space-y-4">
+        <!-- Wypełniane dynamicznie przez JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SEKCJA: ZAJRZYJ DO ŚRODKA (CZYSTA BIEL #FFFFFF, 3 INTERAKTYWNE MAKIETY STRON) -->
+  <section id="zajrzyj-do-srodka" class="bg-white py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-goldBrand-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Bez kota w worku</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 mt-2">
+          Zajrzyj do środka e-booka
+        </h2>
+        <p class="text-slate-600 mt-3 text-base">
+          Kliknij dowolną kartę poniżej, aby powiększyć podgląd fragmentu poradnika i zobaczyć, jak przejrzyście zaprojektowaliśmy tabele, wzory i check-listy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Karta 1: Makieta porównania ZUS 2026 -->
+        <div onclick="openPreviewModal('zus')" class="group cursor-pointer bg-sand-50 rounded-3xl p-5 border border-slate-200 hover:border-emeraldBrand-600/60 shadow-xs hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <!-- Miniatura strony dokumentu -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs mb-5 overflow-hidden relative">
+              <div class="flex items-center justify-between border-b border-navy-900 pb-2 mb-3">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-emeraldBrand-600">Rozdział 1 &amp; 2 • ZUS 2026</span>
+                <span class="text-[9px] text-slate-400">Strona 6</span>
+              </div>
+              <div class="font-display font-bold text-xs text-navy-900 mb-2">Porównanie dróg startu w 2026 r.</div>
+              <table class="w-full text-[9px] border-collapse">
+                <thead>
+                  <tr class="bg-navy-900 text-white">
+                    <th class="p-1.5 text-left">Model</th>
+                    <th class="p-1.5 text-left">Składki ZUS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-slate-200">
+                    <td class="p-1.5 font-semibold">JDG + Etat</td>
+                    <td class="p-1.5 text-emeraldBrand-700 font-bold">Tylko zdrowotna</td>
+                  </tr>
+                  <tr class="border-b border-slate-200 bg-slate-50">
+                    <td class="p-1.5 font-semibold">Samo JDG (Ulga)</td>
+                    <td class="p-1.5 text-goldBrand-600 font-bold">0 zł społ. (6 mies.)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-1.5 font-semibold">Mały ZUS</td>
+                    <td class="p-1.5 text-slate-600">456,19 zł + zdrow.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="mt-3 p-2 rounded bg-teal-50 border-l-2 border-emeraldBrand-600 text-[8.5px] text-navy-900">
+                <strong>Sztuczka:</strong> Rejestracja 2. dnia miesiąca daje niemal 7 miesięcy Ulgi na start.
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-emeraldBrand-700 transition">
+              Zestawienie ZUS i podatków 2026
+            </h3>
+            <p class="text-sm text-slate-600 mt-1.5">
+              Porównanie JDG obok etatu oraz samego JDG z dokładnymi progami składki zdrowotnej.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-emeraldBrand-700">
+            <span>Powiększ podgląd strony</span>
+            <span>↗</span>
+          </div>
+        </div>
+
+        <!-- Karta 2: Makieta protokołu odbioru prac -->
+        <div onclick="openPreviewModal('protokol')" class="group cursor-pointer bg-sand-50 rounded-3xl p-5 border border-slate-200 hover:border-emeraldBrand-600/60 shadow-xs hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <!-- Miniatura strony dokumentu -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs mb-5 overflow-hidden">
+              <div class="flex items-center justify-between border-b border-navy-900 pb-2 mb-3">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-goldBrand-600">Dodatek • Wzór #3</span>
+                <span class="text-[9px] text-slate-400">Strona 24</span>
+              </div>
+              <div class="border border-navy-900 p-2.5 rounded">
+                <div class="text-center font-display font-bold text-[10px] text-navy-900 border-b border-slate-200 pb-1 mb-2">
+                  PROTOKÓŁ ODBIORU PRAC NR [___/2026]
+                </div>
+                <div class="space-y-1.5 text-[8.5px] text-slate-600">
+                  <p><strong>1. Wykonawca:</strong> [Nazwa firmy, NIP]</p>
+                  <p><strong>2. Zakres prac:</strong> [Opis rezultatu usługi]</p>
+                  <p class="text-emeraldBrand-700 font-semibold">☑ Prace odebrano bez zastrzeżeń</p>
+                  <p><strong>3. Podstawa faktury:</strong> Kwota [___] zł</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mt-3 pt-2 border-t border-dashed border-slate-300 text-[7.5px] text-center text-slate-400">
+                  <span>Podpis Zamawiającego</span>
+                  <span>Podpis Wykonawcy</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-emeraldBrand-700 transition">
+              Gotowy protokół odbioru prac
+            </h3>
+            <p class="text-sm text-slate-600 mt-1.5">
+              Jeden z 5 gotowych wzorów dokumentów B2B zabezpieczających rozliczenie końcowe.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-emeraldBrand-700">
+            <span>Powiększ podgląd wzoru</span>
+            <span>↗</span>
+          </div>
+        </div>
+
+        <!-- Karta 3: Makieta check-listy 60 dni -->
+        <div onclick="openPreviewModal('checklista')" class="group cursor-pointer bg-sand-50 rounded-3xl p-5 border border-slate-200 hover:border-emeraldBrand-600/60 shadow-xs hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <!-- Miniatura strony dokumentu -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs mb-5 overflow-hidden">
+              <div class="flex items-center justify-between border-b border-navy-900 pb-2 mb-3">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-emeraldBrand-600">Rozdział 6 • Plan działania</span>
+                <span class="text-[9px] text-slate-400">Strona 19</span>
+              </div>
+              <div class="font-display font-bold text-xs text-navy-900 mb-2">Check-lista wdrożeniowa (60 dni)</div>
+              <ul class="space-y-1.5 text-[8.5px] text-slate-700">
+                <li class="flex items-start gap-1.5"><span class="text-emeraldBrand-600 font-bold">☐</span> Weryfikacja zakazu konkurencji na etacie</li>
+                <li class="flex items-start gap-1.5"><span class="text-emeraldBrand-600 font-bold">☐</span> Wniosek CEIDG + zgłoszenie ZUS ZZA</li>
+                <li class="flex items-start gap-1.5"><span class="text-emeraldBrand-600 font-bold">☐</span> Otwarcie 3 subkont (podatki 25%–30%)</li>
+                <li class="flex items-start gap-1.5"><span class="text-emeraldBrand-600 font-bold">☐</span> Konfiguracja programu faktur z KSeF</li>
+                <li class="flex items-start gap-1.5"><span class="text-emeraldBrand-600 font-bold">☐</span> Pozyskanie pierwszych 3 klientów na dowód</li>
+              </ul>
+            </div>
+
+            <h3 class="font-display font-bold text-lg text-navy-900 group-hover:text-emeraldBrand-700 transition">
+              Check-lista startowa na 60 dni
+            </h3>
+            <p class="text-sm text-slate-600 mt-1.5">
+              Lista zadań do odhaczania tydzień po tygodniu, dzięki której niczego nie przeoczysz.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-bold text-emeraldBrand-700">
+            <span>Powiększ podgląd listy</span>
+            <span>↗</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SEKCJA: INTERAKTYWNY KALKULATOR ZYSKU JDG 2026 (MIĘKKIE PIASKOWE TŁO #F8F6F0) -->
+  <section id="kalkulator" class="bg-sand-100 border-y border-sand-200 py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-emeraldBrand-600 font-bold text-xs sm:text-sm uppercase tracking-wider">Przetestuj swoje liczby na 2026 rok</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 mt-2">
+          Interaktywny kalkulator zysku JDG
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Przesuń suwaki, aby zobaczyć w czasie rzeczywistym, ile zostanie Ci „na rękę”, a ile pochłonie ZUS i podatek dochodowy.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-sand-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- Lewa strona: Suwaki i przełączniki -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Przełącznik ścieżki ZUS -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Twój model ubezpieczeń ZUS</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" id="btn-path-etat" onclick="setCalcPath('etat')" class="py-2.5 px-3 rounded-xl text-xs font-display font-bold bg-navy-900 text-white shadow-2xs transition text-center">
+                  JDG obok etatu (tylko zdrowotna)
+                </button>
+                <button type="button" id="btn-path-samo-ulga" onclick="setCalcPath('samo_ulga')" class="py-2.5 px-3 rounded-xl text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-center">
+                  Samo JDG – Ulga na start (6 mies.)
+                </button>
+              </div>
+              <button type="button" id="btn-path-samo-pref" onclick="setCalcPath('samo_pref')" class="mt-2 w-full py-2 px-3 rounded-xl text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-center">
+                Samo JDG – Preferencyjny ZUS (miesiące 7–30)
+              </button>
+            </div>
+
+            <!-- Przełącznik formy opodatkowania -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">2. Forma opodatkowania</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btn-tax-ryczalt" onclick="setCalcTax('ryczalt')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-display font-bold bg-emeraldBrand-600 text-white shadow-2xs transition">
+                  Ryczałt 8,5%
+                </button>
+                <button type="button" id="btn-tax-skala" onclick="setCalcTax('skala')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                  Skala podatkowa 12%
+                </button>
+              </div>
+            </div>
+
+            <!-- Suwak 1: Miesięczny przychód -->
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label for="slider-revenue" class="text-sm font-bold text-navy-900">Miesięczny przychód (netto)</label>
+                <span id="val-revenue" class="font-display font-extrabold text-xl text-navy-900">9 000 zł</span>
+              </div>
+              <input id="slider-revenue" type="range" min="2000" max="30000" step="500" value="9000" oninput="recalculateJDG()" class="w-full custom-slider" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+                <span>2 000 zł</span>
+                <span>15 000 zł</span>
+                <span>30 000 zł</span>
+              </div>
+            </div>
+
+            <!-- Suwak 2: Miesięczne koszty -->
+            <div>
+              <div class="flex justify-between items-baseline mb-2">
+                <label for="slider-costs" class="text-sm font-bold text-navy-900">Miesięczne koszty firmowe</label>
+                <span id="val-costs" class="font-display font-extrabold text-xl text-emeraldBrand-700">1 000 zł</span>
+              </div>
+              <input id="slider-costs" type="range" min="0" max="15000" step="250" value="1000" oninput="recalculateJDG()" class="w-full custom-slider" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+                <span>0 zł (usługi)</span>
+                <span>7 500 zł</span>
+                <span>15 000 zł (towar/leasing)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prawa strona: Wynik i dynamiczny pasek podziału procentowego -->
+          <div class="lg:col-span-6 bg-sand-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Szacunkowy zysk „na rękę” miesięcznie</span>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="out-net" class="font-display font-extrabold text-3xl sm:text-5xl text-navy-900">6 452 zł</span>
+                <span id="out-net-pct" class="px-2.5 py-0.5 rounded-full bg-emeraldBrand-600/15 text-emeraldBrand-700 text-xs font-bold">71,7% przychodu</span>
+              </div>
+            </div>
+
+            <!-- Wizualny pasek podziału przychodu w czasie rzeczywistym -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-600 mb-2">
+                <span>Struktura podziału Twojej faktury:</span>
+                <span id="out-total-rev">9 000 zł</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden flex">
+                <div id="bar-net" style="width: 72%" class="bg-emeraldBrand-600 h-full transition-all duration-200" title="Zysk na rękę"></div>
+                <div id="bar-costs" style="width: 11%" class="bg-slate-400 h-full transition-all duration-200" title="Koszty własne"></div>
+                <div id="bar-zus" style="width: 9%" class="bg-navy-900 h-full transition-all duration-200" title="Składki ZUS"></div>
+                <div id="bar-tax" style="width: 8%" class="bg-goldBrand-600 h-full transition-all duration-200" title="Podatek dochodowy"></div>
+              </div>
+              <!-- Legenda paska -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-[11px] font-medium text-slate-600">
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand-600 shrink-0"></span>Na rękę</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0"></span>Koszty</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-navy-900 shrink-0"></span>ZUS</div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-goldBrand-600 shrink-0"></span>Podatek</div>
+              </div>
+            </div>
+
+            <!-- Szczegółowe rozbicie kwotowe -->
+            <div class="space-y-2.5 pt-4 border-t border-slate-200 text-sm">
+              <div class="flex justify-between">
+                <span class="text-slate-600">Składki ZUS (zdrowotna + ew. społeczne):</span>
+                <span id="out-zus" class="font-bold text-navy-900">830,58 zł</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Podatek dochodowy (PIT / Ryczałt):</span>
+                <span id="out-tax" class="font-bold text-goldBrand-600">717,00 zł</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">Koszty uzyskania przychodu:</span>
+                <span id="out-costs" class="font-semibold text-slate-700">1 000,00 zł</span>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500 leading-relaxed bg-white p-3 rounded-xl border border-slate-200/80">
+              <strong>Informacja poglądowa:</strong> Wyliczenie ma charakter szacunkowy dla stawek 2026 r. (ryczałt 8,5% z odliczeniem 50% składki zdrowotnej lub skala podatkowa 12% do progu 120 000 zł dochodu; przy samym JDG na skali uwzględniono miesięczną część kwoty wolnej). W Rozdziale 12 e-booka znajdziesz pełne tabele dla 12 konkretnych branż.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SEKCJA: OFERTA I PAKIET BONUSÓW (MOCNY KONTRAST CIEMNEGO GRANATU #0F2537) -->
+  <section id="oferta" class="bg-navy-900 text-white py-16 sm:py-24 relative overflow-hidden">
+    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-emeraldBrand-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-goldBrand-400 font-bold text-xs sm:text-sm uppercase tracking-wider">Kompletny zestaw startowy przedsiębiorcy</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-2">
+          Wszystko, czego potrzebujesz do bezpiecznego startu i skalowania JDG
+        </h2>
+        <p class="text-slate-300 mt-3 text-base">
+          Jeden uniknięty błąd w formularzu ZUS albo jedno zabezpieczone zaliczką zlecenie zwraca koszt poradnika wielokrotnie.
+        </p>
+      </div>
+
+      <div class="bg-navy-950/90 border border-white/15 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- Lista zawartości pakietu (7 kolumn) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldBrand-600/20 border border-emeraldBrand-500/30 text-emeraldBrand-400 text-xs font-bold uppercase tracking-wide">
+              Pakiet Kompletny • Edycja 2026
+            </div>
+
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-snug">
+              E-book PDF + 5 gotowych wzorów dokumentów B2B
+            </h3>
+
+            <ul class="space-y-3 text-sm sm:text-base text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-emeraldBrand-600/25 text-emeraldBrand-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                <span><strong>Pełny poradnik PDF (12 rozdziałów):</strong> JDG obok etatu, samo JDG, podatki, KSeF, leasing 2026, dotacje PUP i zatrudnianie pracownika.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-goldBrand-500/25 text-goldBrand-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">+</span>
+                <span><strong>Wzór #1: Potwierdzenie warunków zlecenia B2B</strong> (zakres prac, zaliczka 30%–50%, rundy poprawek, automatyczny odbiór).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-goldBrand-500/25 text-goldBrand-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">+</span>
+                <span><strong>Wzór #2: Protokół odbioru prac / wykonania usługi</strong> (bezpieczne zamknięcie zlecenia i podstawa do faktury końcowej).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-goldBrand-500/25 text-goldBrand-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">+</span>
+                <span><strong>Wzór #3: Przedsądowe wezwanie do zapłaty (B2B)</strong> (z odsetkami ustawowymi i rekompensatą 40 / 70 / 100 EUR).</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-goldBrand-500/25 text-goldBrand-400 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">+</span>
+                <span><strong>Wzór #4 i #5: Szablony wiadomości do klientów</strong> oraz jednostronicowa <strong>Ściągawka terminów podatkowych</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Karta ceny i zamówienia (5 kolumn) -->
+          <div class="lg:col-span-5 bg-navy-900 border border-white/15 rounded-2xl p-6 sm:p-8 text-center space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">Cena premierowa pakietu</span>
+              <div class="flex items-baseline justify-center gap-3 mt-2">
+                <span class="text-slate-400 line-through text-lg">129 zł</span>
+                <span class="font-display font-extrabold text-4xl sm:text-5xl text-goldBrand-400">79 zł</span>
+              </div>
+              <span class="text-xs text-slate-400 mt-1 block">Płatność jednorazowa • Brak abonamentu</span>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full py-4 px-6 rounded-2xl bg-goldBrand-600 hover:bg-goldBrand-500 text-white font-display font-extrabold text-base shadow-lg shadow-goldBrand-600/25 transition transform hover:-translate-y-0.5">
+              Pobierz e-booka teraz →
+            </button>
+
+            <div class="pt-2 border-t border-white/10 space-y-1.5 text-xs text-slate-300">
+              <p>✓ Natychmiastowa wysyłka na podany e-mail</p>
+              <p>✓ Czytasz wygodnie na telefonie, tablecie i PC</p>
+              <p>✓ Faktura na życzenie (opcjonalny NIP w koszyku — PDF na e-mail)</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SEKCJA: NAJCZĘSTSZE PYTANIA FAQ (CZYSTA BIEL #FFFFFF) -->
+  <!-- MODAL ZAMÓWIENIA ONLINE (INTELIGENTNY CHECKOUT B2C / B2B) -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-softFade max-h-[92vh] overflow-y-auto">
+      <button onclick="closeCheckoutModal()" aria-label="Zamknij okno zamówienia" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold">
+        ✕
+      </button>
+
+      <div id="checkout-form-container">
+        <span class="inline-block px-2.5 py-0.5 rounded bg-teal-50 text-emeraldBrand-700 text-xs font-bold uppercase mb-2">Natychmiastowa dostawa PDF</span>
+        <h3 class="font-display font-extrabold text-xl text-navy-900">Zarabiaj na swoim (Edycja 2026)</h3>
+        <p class="text-xs text-slate-500 mt-1">Kompletny poradnik JDG + 5 gotowych wzorów dokumentów B2B</p>
+
+        <div class="my-4 p-4 rounded-2xl bg-sand-100 border border-sand-200 flex items-center justify-between">
+          <div>
+            <span class="text-xs text-slate-500 block">Kwota do zapłaty:</span>
+            <span class="font-display font-extrabold text-2xl text-navy-900">79,00 zł</span>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Taniej o 50 zł</span>
+        </div>
+
+        <form onsubmit="submitOrderForm(event)" class="space-y-3.5">
+          <!-- Pola podstawowe B2C: wyłącznie imię i e-mail -->
+          <div>
+            <label for="buyer-name" class="block text-xs font-bold text-slate-700 mb-1">Twoje imię *</label>
+            <input id="buyer-name" type="text" required placeholder="Np. Jan" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:border-emeraldBrand-600" />
+          </div>
+
+          <div>
+            <label for="buyer-email" class="block text-xs font-bold text-slate-700 mb-1">Twój adres e-mail (wyślemy tu plik PDF) *</label>
+            <input id="buyer-email" type="email" required placeholder="jan.kowalski@email.pl" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:border-emeraldBrand-600" />
+          </div>
+
+          <!-- Szybki wybór metody płatności -->
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Szybka płatność online</span>
+            <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+              <button type="button" onclick="selectPaymentMethod('blik')" id="pay-btn-blik" class="py-2 px-2.5 rounded-xl border-2 border-navy-900 bg-navy-900/5 text-navy-900 font-bold transition">
+                BLIK
+              </button>
+              <button type="button" onclick="selectPaymentMethod('card')" id="pay-btn-card" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">
+                Karta
+              </button>
+              <button type="button" onclick="selectPaymentMethod('transfer')" id="pay-btn-transfer" class="py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition">
+                Przelew
+              </button>
+            </div>
+          </div>
+
+          <!-- Elegancki checkbox B2B -->
+          <div class="pt-1">
+            <label class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-sand-50 hover:bg-sand-100/80 cursor-pointer transition select-none">
+              <input id="company-invoice-checkbox" type="checkbox" onchange="toggleCompanyFields()" class="w-4 h-4 rounded accent-emeraldBrand-600 cursor-pointer shrink-0" />
+              <span class="text-xs sm:text-[13px] font-semibold text-navy-900">
+                Kupuję na firmę — chcę otrzymać fakturę z NIP
+              </span>
+            </label>
+          </div>
+
+          <!-- Rozwijana sekcja danych firmowych B2B -->
+          <div id="company-fields-wrapper" class="hidden space-y-3 p-4 rounded-2xl bg-ice-100/80 border border-ice-200 animate-softFade">
+            <div>
+              <label for="buyer-nip" class="block text-xs font-bold text-slate-700 mb-1">Numer NIP *</label>
+              <div class="flex gap-2">
+                <input id="buyer-nip" type="text" inputmode="numeric" maxlength="13" placeholder="Np. 5250001009" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-emeraldBrand-600" />
+                <button type="button" id="gus-fetch-btn" onclick="simulateGusLookup()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-xs shrink-0 transition">
+                  Pobierz z GUS
+                </button>
+              </div>
+              <p id="gus-status-msg" class="hidden text-[11px] mt-1 font-medium"></p>
+            </div>
+
+            <div>
+              <label for="buyer-company-name" class="block text-xs font-bold text-slate-700 mb-1">Nazwa firmy *</label>
+              <input id="buyer-company-name" type="text" placeholder="Pełna nazwa z CEIDG / KRS" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-emeraldBrand-600" />
+            </div>
+
+            <div>
+              <label for="buyer-company-address" class="block text-xs font-bold text-slate-700 mb-1">Adres siedziby *</label>
+              <input id="buyer-company-address" type="text" placeholder="Ulica, nr lokalu, kod pocztowy i miasto" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-emeraldBrand-600" />
+            </div>
+
+            <div class="flex items-start gap-2 pt-1 text-[11px] text-emeraldBrand-700 font-medium">
+              <span class="font-bold">ℹ</span>
+              <span>Faktura z NIP zostanie wygenerowana automatycznie na e-mail oraz przesłana do KSeF.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-goldBrand-600 hover:bg-goldBrand-500 text-white font-display font-extrabold text-sm shadow-md transition">
+            Zapłać 79 zł i pobierz e-booka →
+          </button>
+
+          <p class="text-center text-[11px] text-slate-400">
+            Faktura na życzenie (opcjonalny NIP w koszyku — PDF na e-mail)
+          </p>
+        </form>
+      </div>
+
+      <div id="checkout-success-container" class="hidden text-center py-4 space-y-4">
+        <div class="w-14 h-14 rounded-full bg-teal-100 text-emeraldBrand-600 flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <h3 class="font-display font-extrabold text-xl text-navy-900">Zamówienie przyjęte!</h3>
+        <p id="checkout-success-summary" class="text-sm text-slate-600 leading-relaxed">
+          Link do pobrania pełnego e-booka <strong>„Zarabiaj na swoim. Kompletny poradnik JDG od zera do milionera”</strong> został przygotowany dla adresu <span id="display-buyer-email" class="font-bold text-navy-900"></span>.
+        </p>
+        <div id="checkout-ksef-badge" class="hidden p-3 rounded-2xl bg-teal-50 border border-teal-200 text-xs text-emeraldBrand-700 font-semibold">
+          ✓ Faktura B2B z NIP została automatycznie wysłana na Twój e-mail oraz przekazana do KSeF.
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-xl bg-navy-900 text-white font-display font-bold text-sm hover:bg-navy-800 transition">
+          Wróć na stronę
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKRYPTY INTERAKTYWNE -->
+  <script>
+    // 1. Dane 4 etapów spisu treści (12 rozdziałów + Dodatek)
+    const stagesData = {
+      1: [
+        {
+          tag: "Rozdział 1",
+          title: "Zanim klikniesz „Załóż firmę” — obalamy mity i liczymy opłacalność",
+          bullets: [
+            "Działalność nierejestrowana w 2026 r. (kwartalny limit 10 813,50 zł brutto) vs JDG obok etatu vs samo JDG.",
+            "Parasol ochronny umowy o pracę: kiedy płacisz wyłącznie składkę zdrowotną (przy min. 4 806 zł brutto na etacie).",
+            "Pełna ścieżka ZUS dla samego JDG: Ulga na start (6 mies.), Preferencyjny ZUS (24 mies.) i Duży ZUS."
+          ]
+        },
+        {
+          tag: "Rozdział 2",
+          title: "Podatki i ZUS po ludzku — wybór najtańszej opcji",
+          bullets: [
+            "Skala podatkowa 12%/32%, podatek liniowy 19% czy ryczałt 2%–17% — porównanie z progami składki zdrowotnej 2026.",
+            "Trzy realne scenariusze wyliczeń „na rękę” (usługi bezkosztowe, zakup sprzętu na start, handel towarem).",
+            "Zwolnienie podmiotowe z VAT do 240 000 zł rocznie — kiedy zostać zwolnionym, a kiedy wejść w VAT od razu."
+          ]
+        },
+        {
+          tag: "Rozdział 3",
+          title: "Rejestracja krok po kroku (Check-lista na 1 popołudnie)",
+          bullets: [
+            "Jak dobrać główny i dodatkowe kody PKD oraz jak bezpiecznie zgłosić adres firmy w mieszkaniu prywatnym lub wynajmowanym.",
+            "Przejście przez wniosek CEIDG na Biznes.gov.pl i kluczowa różnica między formularzem ZUS ZZA a ZUS ZUA.",
+            "Konto firmowe vs prywatne, biała lista podatników VAT oraz kiedy musisz mieć kasę fiskalną."
+          ]
+        }
+      ],
+      2: [
+        {
+          tag: "Rozdział 4",
+          title: "Codzienne działanie — faktury, KSeF i bezpieczne koszty",
+          bullets: [
+            "Co musi zawierać poprawna faktura, jak działa KSeF w praktyce mikrofirmy i jak wystawiać faktury korygujące.",
+            "Tabela bezpiecznych kosztów firmowych (narzędzia, elektronika, szkolenia, telefon) i wydatków zakazanych przez urząd.",
+            "Rytuał księgowy 15 minut w miesiącu: obieg dokumentów do 10. dnia i terminy płatności do 20. i 25. dnia miesiąca."
+          ]
+        },
+        {
+          tag: "Rozdział 10",
+          title: "Samochód, leasing i majątek w JDG (limity i wykup 2026)",
+          bullets: [
+            "Porównanie 4 form rozliczania pojazdu: auto prywatne (20% kosztów), leasing operacyjny, najem długoterminowy i środek trwały.",
+            "Nowe limity podatkowe 2026 powiązane z emisją CO₂: 100 000 zł (spalinowe), 150 000 zł (PHEV < 50 g/km) oraz 225 000 zł (elektryczne).",
+            "Pułapka wykupu auta z leasingu do majątku prywatnego (6 lat karencji) oraz legalne wyjście przez darowiznę w grupie zero."
+          ]
+        },
+        {
+          tag: "Rozdział 11",
+          title: "Dotacje i bezzwrotne wsparcie na start JDG",
+          bullets: [
+            "Dotacja z Urzędu Pracy (35 000 – 50 000 zł) kontra środki unijne / LGD — wymogi, zabezpieczenia i czas oczekiwania.",
+            "Na co można wydać środki (sprzęt, narzędzia, oprogramowanie) oraz czego urzędy nie finansują.",
+            "Rygor 12 pełnych miesięcy prowadzenia firmy bez zawieszania i zakaz podejmowania etatu w okresie trwałości."
+          ]
+        }
+      ],
+      3: [
+        {
+          tag: "Rozdział 5",
+          title: "System zdobywania i utrzymywania klientów bez budżetu na reklamy",
+          bullets: [
+            "Wyciśnięcie Kręgu 1 i 2 (dawni współpracownicy, grupy lokalne i branżowe) oraz zasada „Pierwsi 3 klienci na dowód”.",
+            "Wizytówka Profil Firmy w Google, pakietyzacja usług zamiast rozliczania godzinowego i system poleceń.",
+            "Tabela 5 czerwonych flag trudnych klientów oraz zabezpieczenie zlecenia zaliczką 30%–50%."
+          ]
+        },
+        {
+          tag: "Rozdział 9",
+          title: "Wycena oparta o marżę, podnoszenie cen i higiena pracy",
+          bullets: [
+            "Gotowy wzór na minimalną stawkę godzinową netto po uwzględnieniu niepłatnych godzin na dojazdy i administrację.",
+            "Cztery twarde sygnały rynkowe, że czas podnieść ceny o 15%–25% bez utraty kluczowych klientów.",
+            "Jak stawiać granice czasowe przy łączeniu JDG z etatem, żeby nie wypalić się po pierwszym kwartale."
+          ]
+        },
+        {
+          tag: "Rozdział 12",
+          title: "Wielka baza 12 branżowych kalkulacji „na rękę” (2026)",
+          bullets: [
+            "Gotowe zestawienia przychodów, kosztów, podatków i składki zdrowotnej dla 12 popularnych branż w wariancie JDG + etat oraz samo JDG.",
+            "Obejmuje m.in.: usługi remontowe (ryczałt 5,5%), IT (12%), e-commerce (skala 12%), beauty, marketing, foto/wideo, auto-detailing, transport, edukację, ogrodnictwo, doradztwo i gastronomię."
+          ]
+        }
+      ],
+      4: [
+        {
+          tag: "Rozdział 6",
+          title: "Pierwszy pracownik lub podwykonawca w JDG — legalnie i bez pułapek",
+          bullets: [
+            "Porównanie umowy o pracę, umowy zlecenia (w tym student do 26 r.ż. i minimalna stawka 31,40 zł/h w 2026 r.) oraz współpracy B2B.",
+            "Tabela realnych kosztów pracodawcy kontra wynagrodzenie „na rękę” oraz obowiązkowa check-lista przed dopuszczeniem do pracy (medycyna pracy, BHP, ZUS ZUA w 7 dni).",
+            "Jak skonstruować umowę B2B z podwykonawcą, aby uniknąć zarzutu ukrytego etatu ze strony PIP i ZUS."
+          ]
+        },
+        {
+          tag: "Rozdział 7 & 8",
+          title: "Poduszka płynności, windykacja polubowna, ubezpieczenia OC i RODO",
+          bullets: [
+            "System trzech kont firmowych (operacyjne, subkonto podatkowe 25%–30%, poduszka bezpieczeństwa na 3–6 miesięcy).",
+            "Windykacja polubowna dzień po dniu oraz ustawowa rekompensata 40 / 70 / 100 EUR za opóźnienia w płatnościach B2B.",
+            "OC działalności vs OC zawodowe, pułapki w polisach sprzętu w aucie oraz wdrożenie RODO w mikrofirmie w 5 krokach."
+          ]
+        },
+        {
+          tag: "Dodatek praktyczny",
+          title: "5 gotowych wzorów pism, ściągawka terminów i 5 błędów pierwszego roku",
+          bullets: [
+            "Gotowe wzory do skopiowania: Potwierdzenie warunków zlecenia B2B, Protokół odbioru prac oraz Przedsądowe wezwanie do zapłaty.",
+            "Szablony wiadomości do klientów, jednostronicowa ściągawka terminów podatkowych oraz lista 5 najdroższych błędów (m.in. Biała Lista VAT powyżej 15 000 zł)."
+          ]
+        }
+      ]
+    };
+
+    function selectStage(stageNum) {
+      // Aktualizacja stylów zakładek
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('stage-btn-' + i);
+        if (i === stageNum) {
+          btn.className = 'stage-tab px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-display font-bold transition bg-navy-900 text-white shadow-sm';
+        } else {
+          btn.className = 'stage-tab px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-display font-bold transition bg-white text-slate-700 border border-slate-200 hover:border-navy-900/30';
+        }
+      }
+
+      // Renderowanie kart rozdziałów dla wybranego etapu
+      const container = document.getElementById('stage-content');
+      const items = stagesData[stageNum];
+      container.innerHTML = items.map(item => `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-2xs animate-softFade">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-3">
+            <span class="inline-block w-fit px-3 py-1 rounded-lg bg-navy-900 text-goldBrand-400 font-display font-bold text-xs uppercase tracking-wider">${item.tag}</span>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-navy-900">${item.title}</h3>
+          </div>
+          <ul class="space-y-2 text-sm sm:text-base text-slate-600 mt-3">
+            ${item.bullets.map(b => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-emeraldBrand-600 font-bold mt-0.5">✓</span>
+                <span>${b}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // 2. Podgląd stron ze środka e-booka w modalu
+    const previewPages = {
+      zus: `
+        <span class="inline-block px-2.5 py-0.5 rounded bg-teal-50 text-emeraldBrand-700 text-xs font-bold uppercase mb-2">Podgląd Rozdziału 1 &amp; 2</span>
+        <h3 class="font-display font-extrabold text-xl text-navy-900 mb-4">Zestawienie ZUS i dróg startu JDG (2026)</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-navy-900 text-white">
+                <th class="p-3">Wariant prowadzenia firmy</th>
+                <th class="p-3">Składki społeczne ZUS</th>
+                <th class="p-3">Składka zdrowotna (2026)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-bold text-navy-900">JDG obok pełnego etatu<br><span class="text-xs font-normal text-slate-500">(min. 4 806 zł brutto na etacie)</span></td>
+                <td class="p-3 text-emeraldBrand-700 font-bold">0 zł (opłaca pracodawca)</td>
+                <td class="p-3">Od 432,54 zł (skala/liniowy) lub od 498,35 zł (ryczałt)</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-3 font-bold text-navy-900">Samo JDG – Ulga na start<br><span class="text-xs font-normal text-slate-500">(pierwsze 6 pełnych miesięcy)</span></td>
+                <td class="p-3 text-emeraldBrand-700 font-bold">0 zł (zwolnienie ustawowe)</td>
+                <td class="p-3">Od 432,54 zł (skala/liniowy) lub od 498,35 zł (ryczałt)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-navy-900">Samo JDG – Preferencyjny ZUS<br><span class="text-xs font-normal text-slate-500">(kolejne 24 miesiące)</span></td>
+                <td class="p-3 font-semibold text-goldBrand-600">456,19 zł / mies. (bez chorobowej)</td>
+                <td class="p-3">Od 432,54 zł (skala/liniowy) lub od 498,35 zł (ryczałt)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-4 p-4 rounded-2xl bg-teal-50/80 border-l-4 border-emeraldBrand-600 text-xs sm:text-sm text-navy-900">
+          <strong>Wskazówka z poradnika:</strong> Jeśli zakładasz samo JDG i korzystasz z Ulgi na start, złóż wniosek z datą rozpoczęcia <strong>2. dnia miesiąca</strong> — pierwszy niepełny miesiąc nie wlicza się do 6-miesięcznego limitu, dzięki czemu zyskujesz niemal 7 miesięcy bez składek społecznych.
+        </div>
+      `,
+      protokol: `
+        <span class="inline-block px-2.5 py-0.5 rounded bg-amber-50 text-goldBrand-600 text-xs font-bold uppercase mb-2">Podgląd Dodatku Praktycznego</span>
+        <h3 class="font-display font-extrabold text-xl text-navy-900 mb-4">Wzór protokołu odbioru prac / wykonania usługi</h3>
+        <div class="border-2 border-navy-900 rounded-2xl p-5 bg-sand-50/50 text-xs sm:text-sm space-y-3 text-slate-700">
+          <div class="text-center font-display font-extrabold text-navy-900 border-b border-slate-300 pb-2">
+            PROTOKÓŁ ODBIORU PRAC / WYKONANIA USŁUGI NR [Numer/2026]
+          </div>
+          <p><strong>Data i miejsce sporządzenia:</strong> [Miejscowość], dnia [DD.MM.2026] r.</p>
+          <p><strong>1. Wykonawca:</strong> [Twoja nazwa firmy z CEIDG], ul. [Adres], NIP: [Twój NIP].<br>
+          <strong>2. Zamawiający:</strong> [Nazwa firmy / Imię i Nazwisko klienta], NIP: [NIP klienta].</p>
+          <p><strong>3. Zakres przekazanych prac:</strong> Wykonawca przekazuje, a Zamawiający odbiera rezultat prac zgodnie ze zleceniem nr [Numer] z dnia [Data].</p>
+          <p class="p-2.5 rounded-xl bg-white border border-slate-200">
+            ☑ Zamawiający potwierdza, że prace zostały wykonane zgodnie z ustalonym zakresem, terminowo oraz <strong>bez zastrzeżeń</strong>.<br>
+            ☐ Uwagi / poprawki do usunięcia do dnia [Data]: [Brak uwag].
+          </p>
+          <p><strong>4. Podstawa rozliczenia:</strong> Podpisanie protokołu stanowi podstawę do wystawienia faktury końcowej na kwotę <strong>[Kwota] zł</strong>.</p>
+        </div>
+      `,
+      checklista: `
+        <span class="inline-block px-2.5 py-0.5 rounded bg-teal-50 text-emeraldBrand-700 text-xs font-bold uppercase mb-2">Podgląd Rozdziału 6</span>
+        <h3 class="font-display font-extrabold text-xl text-navy-900 mb-4">Plan operacyjny na pierwsze 60 dni (Check-lista)</h3>
+        <div class="space-y-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-sand-50 border border-slate-200">
+            <div class="font-display font-bold text-navy-900 mb-2">Tydzień 1–2: Fundamenty i rejestracja</div>
+            <ul class="space-y-1.5 text-slate-700">
+              <li>☐ Sprawdzenie zakazu konkurencji w umowie o pracę oraz progu 4 806 zł brutto.</li>
+              <li>☐ Wybór formy opodatkowania (ryczałt vs skala) oraz decyzji o zwolnieniu z VAT.</li>
+              <li>☐ Rejestracja na <em>Biznes.gov.pl</em> + zgłoszenie <strong>ZUS ZZA</strong> (obok etatu) lub <strong>ZUS ZUA</strong> (samo JDG).</li>
+              <li>☐ Otwarcie 3 subkont bankowych (operacyjne, podatkowe 25%–30%, poduszka).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-sand-50 border border-slate-200">
+            <div class="font-display font-bold text-navy-900 mb-2">Tydzień 3–8: Pierwsi klienci i rozliczenie</div>
+            <ul class="space-y-1.5 text-slate-700">
+              <li>☐ Zabezpieczenie zaliczki 30%–50% przy pierwszych zleceniach B2B.</li>
+              <li>☐ Rytuał księgowy do 10. dnia miesiąca oraz wysyłka ZUS DRA i podatku do 20. dnia.</li>
+              <li>☐ Zebranie pierwszych 3 pisemnych opinii do wizytówki Google.</li>
+            </ul>
+          </div>
+        </div>
+      `
+    };
+
+    function openPreviewModal(key) {
+      const modal = document.getElementById('preview-modal');
+      document.getElementById('preview-modal-body').innerHTML = previewPages[key] || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('preview-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 3. Interaktywny suwakowy kalkulator zysku JDG 2026
+    let calcPath = 'etat'; // 'etat' | 'samo_ulga' | 'samo_pref'
+    let calcTax = 'ryczalt'; // 'ryczalt' | 'skala'
+
+    function setCalcPath(path) {
+      calcPath = path;
+      const btnEtat = document.getElementById('btn-path-etat');
+      const btnUlga = document.getElementById('btn-path-samo-ulga');
+      const btnPref = document.getElementById('btn-path-samo-pref');
+
+      const activeClass = 'py-2.5 px-3 rounded-xl text-xs font-display font-bold bg-navy-900 text-white shadow-2xs transition text-center';
+      const inactiveClass = 'py-2.5 px-3 rounded-xl text-xs font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition text-center';
+
+      btnEtat.className = path === 'etat' ? activeClass : inactiveClass;
+      btnUlga.className = path === 'samo_ulga' ? activeClass : inactiveClass;
+      btnPref.className = path === 'samo_pref' ? (activeClass + ' mt-2 w-full') : (inactiveClass + ' mt-2 w-full');
+
+      recalculateJDG();
+    }
+
+    function setCalcTax(tax) {
+      calcTax = tax;
+      const btnRyczalt = document.getElementById('btn-tax-ryczalt');
+      const btnSkala = document.getElementById('btn-tax-skala');
+
+      if (tax === 'ryczalt') {
+        btnRyczalt.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-display font-bold bg-emeraldBrand-600 text-white shadow-2xs transition';
+        btnSkala.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      } else {
+        btnSkala.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-display font-bold bg-emeraldBrand-600 text-white shadow-2xs transition';
+        btnRyczalt.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-display font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      }
+
+      recalculateJDG();
+    }
+
+    function fmtPLN(num) {
+      return Math.round(num).toLocaleString('pl-PL') + ' zł';
+    }
+
+    function fmtPLNDec(num) {
+      return num.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+    }
+
+    function recalculateJDG() {
+      const revenue = parseFloat(document.getElementById('slider-revenue').value);
+      const costs = parseFloat(document.getElementById('slider-costs').value);
+
+      document.getElementById('val-revenue').textContent = fmtPLN(revenue);
+      document.getElementById('val-costs').textContent = fmtPLN(costs);
+      document.getElementById('out-total-rev').textContent = fmtPLN(revenue);
+
+      // Składki społeczne ZUS
+      const socialZUS = calcPath === 'samo_pref' ? 456.19 : 0;
+
+      let healthZUS = 0;
+      let incomeTax = 0;
+
+      if (calcTax === 'ryczalt') {
+        // Progi roczne przychodu na ryczałcie w 2026 r.
+        const annualRevenue = revenue * 12;
+        if (annualRevenue <= 60000) healthZUS = 498.35;
+        else if (annualRevenue <= 300000) healthZUS = 830.58;
+        else healthZUS = 1495.04;
+
+        // Podstawa opodatkowania ryczałtem 8,5% pomniejszona o składki społeczne i 50% składki zdrowotnej
+        const taxBase = Math.max(0, revenue - socialZUS - 0.5 * healthZUS);
+        incomeTax = taxBase * 0.085;
+      } else {
+        // Skala podatkowa 12%
+        const incomeAfterSocial = Math.max(0, revenue - costs - socialZUS);
+        healthZUS = Math.max(432.54, incomeAfterSocial * 0.09);
+
+        // Przy samym JDG uwzględniamy miesięczny ułamek kwoty wolnej (300 zł ulgi podatkowej)
+        const freeAmountTaxRelief = (calcPath === 'samo_ulga' || calcPath === 'samo_pref') ? 300 : 0;
+        incomeTax = Math.max(0, incomeAfterSocial * 0.12 - freeAmountTaxRelief);
+      }
+
+      const totalZUS = socialZUS + healthZUS;
+      const netProfit = Math.max(0, revenue - costs - totalZUS - incomeTax);
+      const netPct = revenue > 0 ? ((netProfit / revenue) * 100).toFixed(1).replace('.', ',') : '0,0';
+
+      document.getElementById('out-net').textContent = fmtPLN(netProfit);
+      document.getElementById('out-net-pct').textContent = netPct + '% przychodu';
+      document.getElementById('out-zus').textContent = fmtPLNDec(totalZUS);
+      document.getElementById('out-tax').textContent = fmtPLNDec(incomeTax);
+      document.getElementById('out-costs').textContent = fmtPLNDec(costs);
+
+      // Aktualizacja paska procentowego
+      const pNet = Math.max(0, (netProfit / revenue) * 100);
+      const pCosts = Math.max(0, Math.min(100 - pNet, (costs / revenue) * 100));
+      const pZus = Math.max(0, Math.min(100 - pNet - pCosts, (totalZUS / revenue) * 100));
+      const pTax = Math.max(0, 100 - pNet - pCosts - pZus);
+
+      document.getElementById('bar-net').style.width = pNet + '%';
+      document.getElementById('bar-costs').style.width = pCosts + '%';
+      document.getElementById('bar-zus').style.width = pZus + '%';
+      document.getElementById('bar-tax').style.width = pTax + '%';
+    }
+
+    // 4. FAQ Akordeon
+    const faqItems = [
+      {
+        q: "Czy e-book uwzględnia aktualne przepisy i stawki ZUS na 2026 rok?",
+        a: "Tak. Wszystkie wyliczenia, progi składki zdrowotnej, kwartalny limit działalności nierejestrowanej (10 813,50 zł brutto), limit zwolnienia z VAT (240 000 zł) oraz limity amortyzacji i leasingu aut (100 tys. / 150 tys. / 225 tys. zł) zostały opracowane pod stan prawny na 2026 rok."
+      },
+      {
+        q: "Czy poradnik jest dla osób pracujących na etacie, czy zakładających samo JDG?",
+        a: "Dla obu grup. W każdym kluczowym rozdziale pokazujemy osobno wariant „JDG obok etatu” (gdzie płacisz tylko składkę zdrowotną) oraz „Samo JDG” (Ulga na start przez 6 miesięcy, Preferencyjny ZUS przez 24 miesiące, dotacje z PUP)."
+      },
+      {
+        q: "Jakie gotowe wzory dokumentów otrzymuję w zestawie?",
+        a: "W Dodatku praktycznym znajdziesz 5 gotowych szablonów: Potwierdzenie warunków zlecenia B2B (z zaliczką i odbiorem), Protokół odbioru prac / wykonania usługi, Przedsądowe wezwanie do zapłaty (z rekompensatą 40/70/100 EUR), Skrypty wiadomości do klientów oraz Ściągawkę terminów podatkowych."
+      },
+      {
+        q: "W jakim formacie otrzymam plik i czy dostanę fakturę na firmę?",
+        a: "Otrzymujesz kompletny plik PDF gotowy do wygodnego czytania na telefonie, tablecie, czytniku i komputerze oraz do wydruku wzorów dokumentów. Faktura na życzenie (opcjonalny NIP w koszyku — PDF na e-mail) jest generowana automatycznie po zaznaczeniu opcji zakupu na firmę."
+      }
+    ];
+    // 5. Inteligentny Modal zamówienia (B2C / B2B + symulacja GUS + KSeF)
+    let selectedPayment = 'blik';
+
+    function selectPaymentMethod(method) {
+      selectedPayment = method;
+      ['blik', 'card', 'transfer'].forEach(m => {
+        const btn = document.getElementById('pay-btn-' + m);
+        if (!btn) return;
+        if (m === method) {
+          btn.className = 'py-2 px-2.5 rounded-xl border-2 border-navy-900 bg-navy-900/5 text-navy-900 font-bold transition';
+        } else {
+          btn.className = 'py-2 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-slate-300 transition';
+        }
+      });
+    }
+
+    function toggleCompanyFields() {
+      const isCompany = document.getElementById('company-invoice-checkbox').checked;
+      const wrapper = document.getElementById('company-fields-wrapper');
+      const nipInput = document.getElementById('buyer-nip');
+      const nameInput = document.getElementById('buyer-company-name');
+      const addrInput = document.getElementById('buyer-company-address');
+
+      if (isCompany) {
+        wrapper.classList.remove('hidden');
+        nipInput.required = true;
+        nameInput.required = true;
+        addrInput.required = true;
+      } else {
+        wrapper.classList.add('hidden');
+        nipInput.required = false;
+        nameInput.required = false;
+        addrInput.required = false;
+      }
+    }
+
+    function simulateGusLookup() {
+      const nipRaw = document.getElementById('buyer-nip').value.replace(/[^0-9]/g, '');
+      const statusEl = document.getElementById('gus-status-msg');
+      const btn = document.getElementById('gus-fetch-btn');
+
+      if (nipRaw.length !== 10) {
+        statusEl.textContent = 'Wpisz poprawny 10-cyfrowy numer NIP, aby pobrać dane z GUS.';
+        statusEl.className = 'text-[11px] mt-1 font-medium text-amber-700';
+        statusEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Pobieranie...';
+      statusEl.classList.add('hidden');
+
+      setTimeout(() => {
+        const buyerFirstName = (document.getElementById('buyer-name').value || 'Jan').trim();
+        document.getElementById('buyer-company-name').value = `${buyerFirstName.toUpperCase()} KOWALSKI USŁUGI PROJEKTOWE I DORADCZE`;
+        document.getElementById('buyer-company-address').value = 'ul. Przedsiębiorcza 14/8, 00-844 Warszawa';
+
+        statusEl.textContent = `✓ Pobrano dane podmiotu dla NIP ${nipRaw} z rejestru GUS / CEIDG.`;
+        statusEl.className = 'text-[11px] mt-1 font-medium text-emeraldBrand-700';
+        statusEl.classList.remove('hidden');
+
+        btn.disabled = false;
+        btn.textContent = 'Pobrano ✓';
+        setTimeout(() => { btn.textContent = 'Pobierz z GUS'; }, 2000);
+      }, 450);
+    }
+
+    function openCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      document.getElementById('checkout-form-container').classList.remove('hidden');
+      document.getElementById('checkout-success-container').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitOrderForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('buyer-name').value.trim();
+      const email = document.getElementById('buyer-email').value.trim();
+      const isCompany = document.getElementById('company-invoice-checkbox').checked;
+      const nip = document.getElementById('buyer-nip').value.trim();
+      const companyName = document.getElementById('buyer-company-name').value.trim();
+
+      const summaryEl = document.getElementById('checkout-success-summary');
+      const ksefBadge = document.getElementById('checkout-ksef-badge');
+
+      if (isCompany) {
+        summaryEl.innerHTML = `Dziękujemy, <strong>${name}</strong>! E-book <strong>„Zarabiaj na swoim. Kompletny poradnik JDG od zera do milionera”</strong> został wysłany na adres <span class="font-bold text-navy-900">${email}</span>.`;
+        ksefBadge.innerHTML = `✓ Faktura z NIP <strong>${nip}</strong> (${companyName}) została automatycznie wygenerowana na e-mail oraz przesłana do systemu KSeF.`;
+        ksefBadge.classList.remove('hidden');
+      } else {
+        summaryEl.innerHTML = `Dziękujemy, <strong>${name}</strong>! Link do pobrania pełnego e-booka <strong>„Zarabiaj na swoim. Kompletny poradnik JDG od zera do milionera”</strong> został wysłany na adres <span class="font-bold text-navy-900">${email}</span>.`;
+        ksefBadge.classList.add('hidden');
+      }
+
+      document.getElementById('checkout-form-container').classList.add('hidden');
+      document.getElementById('checkout-success-container').classList.remove('hidden');
+    }
+
+    // 6. Przyklejony dolny pasek po przewinięciu sekcji Hero
+    function handleStickyBar() {
+      const hero = document.getElementById('hero-section');
+      const bar = document.getElementById('sticky-bottom-bar');
+      if (!hero || !bar) return;
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      if (heroBottom < 0) {
+        bar.classList.remove('translate-y-full');
+      } else {
+        bar.classList.add('translate-y-full');
+      }
+    }
+
+    // Inicjalizacja strony
+    document.addEventListener('DOMContentLoaded', () => {
+      selectStage(1);
+      renderFaqList();
+      recalculateJDG();
+      window.addEventListener('scroll', handleStickyBar, { passive: true });
+    });
+  </script>
+</body>
+</html>
